@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+      a.button:hover {
+      background-color: {{ button_color }};
+    }
+  </style>
+  <meta charset="utf-8">
+  <title>Confirm your email</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: {{ background_color }}; margin: 0; padding: 0;">
+  
+
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: {{ background_color }}; padding: 20px 0;">
+    <tr>
+      <td align="center">
+        
+
+        <table width="850" cellpadding="0" cellspacing="0" border="0" style="background-color: {{ background_color }}; border-radius: 10px; max-width: 850px;">
+          <tr>
+            <td style="padding: 20px;">
+                      
+    
+              <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="color: {{ text_color }}; font-size: 16px; line-height: 1.6; padding-bottom: 16px;">
+                    Dear <span style="color: {{ button_color }};">{{ username }}</span>,
+                  </td>
+                </tr>
+                <tr>
+                  <td style="color: {{ text_color }}; font-size: 16px; line-height: 1.6; padding-bottom: 16px;">
+                    Thank you for registering with <span style="color: {{ button_color }};">{{ base_name }}</span>. To complete your registration and verify your email address, please click the link below:
+                  </td>
+                </tr>
+                <tr>
+                <td align="left" style="padding: 20px 0;">
+                  <a href="{{ verify_link }}" style="display: inline-block; background-color: {{ button_color }} !important; font-size: 18px; font-weight: 600; color: {{ background_color }} !important; padding: 12px 20px; text-decoration: none; border-radius: 24px; mso-padding-alt: 0; font-family: Arial, sans-serif; border: 2px solid {{ button_color }};">
+                    <span style="color: {{ background_color }} !important;">Activate account</span>
+                  </a>
+                </td>
+                </tr>
+                <tr>
+                  <td style="color: {{ text_color }}; font-size: 16px; line-height: 1.6; padding-bottom: 16px;">
+                    If you did not create an account with us, please disregard this email.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="color: {{ text_color }}; font-size: 16px; line-height: 1.6; padding-bottom: 16px;">
+                    Best regards,
+                  </td>
+                </tr>
+                <tr>
+                  <td style="color: {{ text_color }}; font-size: 16px; line-height: 1.6;">
+                    Your&nbsp;{{ base_name }}-Team.
+                  </td>
+                </tr>
+              </table>
+
+              <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="start" style="padding-bottom: 20px; padding-top: 1rem;">
+                    <img src="{{ logo_url }}" alt="{{ base_name }}-Logo" style="display: block; height: 76px; width: auto;" >
+                  </td>
+                </tr>
+              </table>
+              
+            </td>
+          </tr>
+        </table>
+        
+      </td>
+    </tr>
+  </table>
+  
+</body>
+</html>
+
