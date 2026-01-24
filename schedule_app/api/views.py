@@ -1,8 +1,8 @@
 
 from rest_framework import generics
-from schedule_app.models import Schedule, OfficialHoliday
+from schedule_app.models import Schedule, Holiday
 from schedule_app.service import ensure_holidays_data
-from schedule_app.api.serializer import ScheduleSerializerClass, OfficialHolidaySerializerClass
+from schedule_app.api.serializer import ScheduleSerializerClass, HolidaySerializerClass
 from django.utils.timezone import now
 
 class ScheduleListCreateView(generics.ListCreateAPIView):
@@ -12,9 +12,9 @@ class ScheduleListCreateView(generics.ListCreateAPIView):
         return Schedule.objects.filter(end__gte=now()).order_by("start")
     
 
-class OfficialHolidayListView(generics.ListAPIView):
-    serializer_class = OfficialHolidaySerializerClass
+class HolidayListView(generics.ListAPIView):
+    serializer_class = HolidaySerializerClass
 
     def get_queryset(self):
         ensure_holidays_data()
-        return OfficialHoliday.objects.all()
+        return Holiday.objects.all()

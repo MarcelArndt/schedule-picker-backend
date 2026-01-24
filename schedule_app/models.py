@@ -1,5 +1,5 @@
 from django.db import models
-
+from django.core.exceptions import ValidationError
 
 class Schedule(models.Model):
     customer_name = models.CharField(max_length=30, blank=False)
@@ -18,12 +18,17 @@ class Schedule(models.Model):
             models.Index(fields=["start", "end"]),
         ]
 
-class OfficialHoliday (models.Model):
-    date = models.DateField(blank=False, null=False)
+class Holiday (models.Model):
+    start = models.DateField(blank=False, null=True)
+    end = models.DateField(blank=False, null=True)
     name = models.CharField(max_length=30, blank=True)
 
+    def clean(self):
+        if self.start and self.end and self.end < self.start:
+            raise ValidationError({'end': 'Das Enddatum darf nicht vor dem Startdatum liegen.'})
+
     def __str__(self):
-        return f"{self.name} | {self.date.year}"
+        return f"{self.name} | {self.start.year}"
     
     class Meta:
-        ordering = ["date"]
+        ordering = ["start"]

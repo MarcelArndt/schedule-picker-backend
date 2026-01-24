@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from schedule_app.models import Schedule, OfficialHoliday
+from schedule_app.models import Schedule, Holiday
 
 class ScheduleSerializerClass(serializers.ModelSerializer):
 
@@ -32,16 +32,7 @@ class ScheduleSerializerClass(serializers.ModelSerializer):
         return super().update(instance, validated_data)
     
 
-class OfficialHolidaySerializerClass(serializers.ModelSerializer):
+class HolidaySerializerClass(serializers.ModelSerializer):
     class Meta():
-        model = OfficialHoliday
-        fields = ["date","name"]
-    
-    def validate(self, data):
-        # Holiday_data_exists = prüft ob Holiday in der Datebase überhaupt vorhanden sind.
-        # if not Holiday_data_exists:
-        # ziehe dir neue Daten aus API für Holiday DE in NRW
-        # neue funktion zum erstellen von neuen Einträge in de Datenbank für Holidays
-        # prüfe ob daten für den Dezember in aktullen + nächstes jahr vorhanden sind.
-        # falls nicht vorhanden neue Datenbank aus der API für Holiday DE in NRW erstellen.
-        return data
+        model = Holiday
+        fields = ["name", "start", "end"]

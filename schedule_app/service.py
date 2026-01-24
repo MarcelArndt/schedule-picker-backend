@@ -1,10 +1,10 @@
-from schedule_app.models import OfficialHoliday
+from schedule_app.models import Holiday
 from django.utils.timezone import now as timezone_now
 from datetime import datetime
 import requests
 
 def ensure_holidays_exist(year: int):
-    holidays_exist = OfficialHoliday.objects.filter(date__year=year).exists()
+    holidays_exist = Holiday.objects.filter(start__year=year).exists()
     return holidays_exist
 
 def ensure_holidays_data():
@@ -31,7 +31,7 @@ def save_response_in_database(response):
         for name, data in response.items():
             date_str = data.get("datum")
             date_obj = datetime.strptime(date_str, "%Y-%m-%d").date()
-            OfficialHoliday.objects.update_or_create(date=date_obj, defaults={"name": name})
+            Holiday.objects.update_or_create(start=date_obj, end=date_obj, defaults={"name": name})
 
 def delete_old_data(year):
-    OfficialHoliday.objects.filter(date__year__lte=year).delete()
+    Holiday.objects.filter(start__year__lte=year).delete()
