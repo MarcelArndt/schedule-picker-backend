@@ -3,6 +3,14 @@ from django.utils.timezone import now as timezone_now
 from datetime import datetime
 import requests
 
+def is_date_in_weekend(date):
+    if date.weekday() >= 5:
+        return True
+
+def is_date_in_holiday(date):
+    date_is_in_holiday = Holiday.objects.filter(start__lte=date, end__gte=date).exists()
+    return date_is_in_holiday
+
 def ensure_holidays_exist(year: int):
     holidays_exist = Holiday.objects.filter(start__year=year).exists()
     return holidays_exist
